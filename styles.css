@@ -1,0 +1,264 @@
+:root {
+  color-scheme: dark;
+  --bg: #2f3136;
+  --card: #27292e;
+  --deep: #1d1f23;
+  --ink: #eceef1;
+  --mute: #a9adb6;
+  --line: #454850;
+  --hot: #8b93ff;
+  --accent: #545fd6;
+}
+
+/* Layout */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.5 'Noto Sans',
+    system-ui,
+    sans-serif;
+}
+body::before {
+  content: '# weapon-finder';
+  display: block;
+  background: var(--card);
+  border-bottom: 2px solid var(--deep);
+  padding: 12px 20px;
+  font-weight: 700;
+}
+main {
+  max-width: 660px;
+  margin: auto;
+  padding: 28px 16px 48px;
+}
+main.wide {
+  max-width: 1000px;
+}
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.25;
+}
+h2 {
+  font-size: 24px;
+  margin: 20px 0 16px;
+}
+h3 {
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+p {
+  color: var(--mute);
+}
+.panel {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 0 0 16px;
+}
+
+/* Progress */
+.count {
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+.bar {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+.bar i {
+  height: 6px;
+  border-radius: 6px;
+  background: var(--deep);
+}
+.bar i.on {
+  background: var(--accent);
+}
+
+/* Buttons */
+button {
+  font:
+    600 15px 'Noto Sans',
+    system-ui,
+    sans-serif;
+  color: #fff;
+  background: #4a4d56;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+button:hover:enabled {
+  background: #585c66;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--hot);
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.go,
+.go:hover:enabled {
+  background: var(--accent);
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.grid.one {
+  grid-template-columns: 1fr;
+}
+.grid button {
+  min-height: 68px;
+}
+.grid button.sel {
+  background: #3b3f66;
+  border-color: var(--hot);
+}
+small {
+  font-weight: 400;
+  color: #cdd0ff;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Sliders: each end label is a tag pointing up at its edge of the track */
+input[type='range'] {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.ends {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin: 14px 0 28px;
+}
+.ends:last-child {
+  margin-bottom: 0;
+}
+.ends span {
+  position: relative;
+  max-width: 45%;
+  padding: 6px 10px;
+  background: var(--deep);
+  border-radius: 0 8px 8px 8px;
+  font-size: 13px;
+}
+.ends span::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  border: 8px solid transparent;
+  border-bottom-color: var(--deep);
+  border-left-color: var(--deep);
+  border-width: 0 8px 8px;
+}
+.ends span:last-child {
+  text-align: right;
+  border-radius: 8px 0 8px 8px;
+}
+.ends span:last-child::before {
+  left: auto;
+  right: 0;
+  border-left-color: transparent;
+  border-right-color: var(--deep);
+}
+
+/* Results */
+.result {
+  border-left: 4px solid var(--line);
+}
+.result.first {
+  border-left-color: var(--hot);
+}
+.result h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 21px;
+  margin: 0;
+}
+.result b {
+  color: var(--hot);
+}
+.result p {
+  margin: 4px 0 12px;
+}
+.meter {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--deep);
+  overflow: hidden;
+}
+.meter div {
+  height: 100%;
+  background: var(--accent);
+}
+
+/* Charts */
+svg {
+  width: 100%;
+  height: auto;
+  fill: var(--ink);
+  font-size: 13px;
+}
+svg .val {
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 4px;
+}
+
+/* Transition between questions */
+main.next > :not(.bar, .count, nav) { animation: from-right 0.35s ease-out; }
+main.prev > :not(.bar, .count, nav) { animation: from-left 0.35s ease-out; }
+@keyframes from-right { from { opacity: 0; transform: translateX(40px); } }
+@keyframes from-left { from { opacity: 0; transform: translateX(-40px); } }
+body { overflow-x: hidden; }
+@media (prefers-reduced-motion: reduce) { main > * { animation: none !important; } }
+
+/* Weapons on the graphs */
+.caption { color: var(--ink); font-weight: 600; }
+.weapon { cursor: pointer; outline: none; }
+.weapon path { stroke: var(--mute); }
+.weapon .dot { fill: var(--ink); }
+.weapon .ring { fill: var(--accent); fill-opacity: 0.35; stroke: var(--hot); stroke-width: 2; }
+.weapon:hover path, .weapon:focus path { stroke: var(--hot); stroke-width: 2.5; }
+.weapon:hover .dot, .weapon:focus .dot { fill: var(--hot); r: 6px; }
+.weapon image { transform-box: fill-box; transform-origin: center; transition: transform 0.15s; }
+.weapon:hover image, .weapon:focus image { transform: scale(1.3); }
+
+/* Player marker */
+.you path { fill: #ffc23d; stroke: #fff; stroke-width: 2.5; }
+.you text { fill: #ffc23d; font-weight: 700; paint-order: stroke; stroke: var(--card); stroke-width: 4px; }
+
+/* Video side panel */
+aside { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); padding: 16px; overflow-y: auto; background: var(--deep); border-left: 1px solid var(--line); box-shadow: -12px 0 32px #0008; animation: from-right 0.25s ease-out; }
+aside button { float: right; }
+aside h3 { margin: 10px 0 24px; }
+/* Vertical player using the height of the screen. Shorts fit it exactly;
+   normal videos are zoomed in and their sides are cropped. */
+aside { width: min(100%, max(300px, calc((100vh - 150px) * 9 / 16 + 32px))); }
+aside .frame { position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 8px; }
+aside iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+aside .wide iframe { left: 50%; width: calc(100% * 256 / 81); transform: translateX(-50%); }
+aside a { color: var(--hot); }
+@media (prefers-reduced-motion: reduce) { aside { animation: none; } }
