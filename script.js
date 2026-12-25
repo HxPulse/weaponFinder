@@ -1,4 +1,4 @@
-// name, tempo, basics difficulty, optimisation difficulty, main type, secondary type
+// Name, Tempo, Beginner difficulty, Pro difficulty, Type1, Type2
 const WEAPONS = `Speedshot,40,15,18,Marksman,Fighter
 Headbanger,65,68,88,Fighter,Tank
 Zapsicle,70,60,35,Assassin,Fighter
@@ -23,7 +23,6 @@ Stormweaver,33,67,35,Fighter,Control`
 
 const TYPES = ['Marksman', 'Fighter', 'Tank', 'Assassin', 'Control', 'Support'];
 const STYLES = {
-  // most to least important type
   'Dealing damage': ['Marksman', 'Assassin', 'Fighter', 'Control', 'Support', 'Tank'],
   'Controlling the fight': ['Control', 'Tank', 'Support', 'Fighter', 'Marksman', 'Assassin'],
   'Helping others': ['Support', 'Tank', 'Control', 'Fighter', 'Assassin', 'Marksman'],
@@ -47,11 +46,11 @@ function typeScore(t) {
   if (a.least[1] === t) return RANK[3];
   return RANK[2];
 }
-// A type's value inside a playstyle: 100 for the top of your list, 0 for the bottom
+// A type's value inside a playstyle: 100 for the top of the list, 0 for the bottom
 const styleValue = (s, t) => 100 - STYLES[s].indexOf(t) * 20;
 const mix = (w, f) => MAIN * f(w.main) + (1 - MAIN) * f(w.sec);
 
-// Radar: how well the player's type ranking lines up with each playstyle, plus a Q6 bonus
+// Radar: how well the player's type ranking lines up with each playstyle, plus Q6 bonus
 function playstyle(s) {
   const w = [5, 4, 3, 2, 1, 0],
     scores = TYPES.map(typeScore).sort((x, y) => y - x);
@@ -99,7 +98,6 @@ function go(n) {
   closeVideo();
   step += n;
   render();
-  // Animate only when changing screen, not when selecting an answer
   app.classList.add(n > 0 ? 'next' : 'prev');
   scrollTo(0, 0);
 }
@@ -223,8 +221,6 @@ function placeIcons(points, top, you) {
   return points;
 }
 
-// Paste one YouTube link per weapon between the quotes. To start at a given moment,
-// add ?t=90 (youtu.be links) or &t=90 (youtube.com/watch links) for 1 min 30 s.
 const VIDEOS = {
   'Speedshot': 'https://www.youtube.com/watch?v=dQKPW2inV4U&t=247s',
   'Headbanger': 'https://www.youtube.com/watch?v=TvO_Zf7Gom0&t=52s',
@@ -244,7 +240,6 @@ const VIDEOS = {
   'Stormweaver': 'https://www.youtube.com/watch?v=GgeBoKDIKCM&t=31s',
 };
 
-// Reads the video ID and start time from any usual YouTube link
 function parseLink(link) {
   try {
     const url = new URL(link.trim());
@@ -261,7 +256,7 @@ function parseLink(link) {
 let drawer;
 function closeVideo() {
   if (!drawer) return;
-  drawer.remove(); // removing the player also stops the sound
+  drawer.remove();
   drawer = null;
 }
 
@@ -271,7 +266,6 @@ function openVideo(name) {
   let content = '<p>No video has been added for this weapon yet.</p>';
   if (id) {
     const link = `<p><a href="https://www.youtube.com/watch?v=${id}&t=${start}s" target="_blank" rel="noopener">Watch on YouTube</a></p>`;
-    // YouTube refuses to play inside a page opened directly from disk (error 153)
     content =
       location.protocol === 'file:'
         ? `<p>To play videos here, run the site through a local server.</p>${link}`
@@ -301,7 +295,7 @@ function scatter(key, title, top) {
       return `<g class="weapon" tabindex="0" aria-label="${w.name}" onpointerenter="${show}" onfocus="${show}" onclick="${show};openVideo('${w.name}')" onkeydown="if(event.key==='Enter')openVideo('${w.name}')"><path d="M${x} ${y}L${ix} ${iy}"/><circle class="dot" cx="${x}" cy="${y}" r="3.5"/>${ring}<image href="${iconFile(w.name)}" x="${ix - size / 2}" y="${iy - size / 2}" width="${size}" height="${size}" onerror="this.nextElementSibling.style.display='block';this.remove()"/><text x="${ix}" y="${iy + 4}" text-anchor="middle" style="display:none">${w.name}</text></g>`;
     })
     .join('');
-  return `<div class="panel"><h3>${title}</h3><p>The highlighted icons are your top two.</p><div style="overflow-x:auto"><svg viewBox="-16 0 620 500" style="min-width:680px" role="img" aria-label="${title}">${grid}<text x="280" y="488">Difficulty</text><text transform="translate(-6 250) rotate(-90)" text-anchor="middle">Tempo</text>${icons}<g class="you" transform="translate(${X(a[key])} ${Y(a.tempo)})"><path d="M0 -11L11 0L0 11L-11 0Z"/><text y="26" text-anchor="middle">YOU</text></g></svg></div></div>`;
+  return `<div class="panel"><h3>${title}</h3><p>The highlighted icons are your top two.</p><p class="caption" aria-live="polite"></p><div style="overflow-x:auto"><svg viewBox="-16 0 620 500" style="min-width:680px" role="img" aria-label="${title}">${grid}<text x="280" y="488">Difficulty</text><text transform="translate(-6 250) rotate(-90)" text-anchor="middle">Tempo</text>${icons}<g class="you" transform="translate(${X(a[key])} ${Y(a.tempo)})"><path d="M0 -11L11 0L0 11L-11 0Z"/><text y="26" text-anchor="middle">YOU</text></g></svg></div></div>`;
 }
 
 function radar() {

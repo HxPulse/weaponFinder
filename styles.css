@@ -236,7 +236,7 @@ body { overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) { main > * { animation: none !important; } }
 
 /* Weapons on the graphs */
-.caption { color: var(--ink); font-weight: 600; }
+.caption { color: var(--ink); font-weight: 600; min-height: 1.5em; }
 .weapon { cursor: pointer; outline: none; }
 .weapon path { stroke: var(--mute); }
 .weapon .dot { fill: var(--ink); }
