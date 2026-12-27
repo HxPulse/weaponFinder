@@ -76,8 +76,14 @@ function affinity(w) {
   return parts.reduce((n, [k, v]) => n + k * v, 0) / parts.reduce((n, [k]) => n + k, 0);
 }
 
-const slider = (key, q, lo, hi) =>
-  `${q ? `<h3>${q}</h3>` : ''}<input type="range" min="0" max="100" value="${a[key]}" aria-label="${q || 'Your experience'}" oninput="a.${key}=+this.value"><div class="ends"><span>${lo}</span><span>${hi}</span></div>`;
+const STEPS = 12; // 13 tiers = 12 equal steps
+
+const slider = (key, q, lo, hi) => {
+  const tiered = key === 'exp'; // change to true to use tiers on every slider
+  const max = tiered ? STEPS : 100;
+  const position = Math.round((a[key] * max) / 100);
+  return `${q ? `<h3>${q}</h3>` : ''}<input type="range" min="0" max="${max}" step="1" value="${position}" aria-label="${q || 'Your experience'}" oninput="a.${key}=Math.round(this.value*100/${max})"><div class="ends"><span>${lo}</span><span>${hi}</span></div>`;
+};
 const boxes = (list, key, labels) =>
   `<div class="grid">${list
     .map((t) => {
@@ -302,10 +308,7 @@ function radar() {
   const axes = [
     ['Tempo', a.tempo],
     ['Experience', a.exp],
-    ...Object.keys(STYLES).map((s) => [
-      s === 'Controlling the fight' ? 'Fight control' : s,
-      playstyle(s),
-    ]),
+    ...Object.keys(STYLES).map((s) => [s, playstyle(s)]),
   ];
   if (isNew() && isPro())
     axes.push(['Basics difficulty', a.basics], ['Mastery difficulty', a.mastery]);
