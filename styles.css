@@ -23,14 +23,6 @@ body {
     system-ui,
     sans-serif;
 }
-body::before {
-  content: '# weapon-finder';
-  display: block;
-  background: var(--card);
-  border-bottom: 2px solid var(--deep);
-  padding: 12px 20px;
-  font-weight: 700;
-}
 main {
   max-width: 660px;
   margin: auto;
@@ -227,38 +219,551 @@ svg .val {
   stroke-width: 4px;
 }
 
-/* Transition between questions */
-main.next > :not(.bar, .count, nav) { animation: from-right 0.35s ease-out; }
-main.prev > :not(.bar, .count, nav) { animation: from-left 0.35s ease-out; }
-@keyframes from-right { from { opacity: 0; transform: translateX(40px); } }
-@keyframes from-left { from { opacity: 0; transform: translateX(-40px); } }
-body { overflow-x: hidden; }
-@media (prefers-reduced-motion: reduce) { main > * { animation: none !important; } }
-
 /* Weapons on the graphs */
-.caption { color: var(--ink); font-weight: 600; min-height: 1.5em; }
-.weapon { cursor: pointer; outline: none; }
-.weapon path { stroke: var(--mute); }
-.weapon .dot { fill: var(--ink); }
-.weapon .ring { fill: var(--accent); fill-opacity: 0.35; stroke: var(--hot); stroke-width: 2; }
-.weapon:hover path, .weapon:focus path { stroke: var(--hot); stroke-width: 2.5; }
-.weapon:hover .dot, .weapon:focus .dot { fill: var(--hot); r: 6px; }
-.weapon image { transform-box: fill-box; transform-origin: center; transition: transform 0.15s; }
-.weapon:hover image, .weapon:focus image { transform: scale(1.3); }
+.caption {
+  color: var(--ink);
+  font-weight: 600;
+}
+.weapon {
+  cursor: pointer;
+  outline: none;
+}
+.weapon path {
+  stroke: var(--mute);
+}
+.weapon .dot {
+  fill: var(--ink);
+}
+.weapon .ring {
+  fill: var(--accent);
+  fill-opacity: 0.35;
+  stroke: var(--hot);
+  stroke-width: 2;
+}
+.weapon:hover path,
+.weapon:focus path {
+  stroke: var(--hot);
+  stroke-width: 2.5;
+}
+.weapon:hover .dot,
+.weapon:focus .dot {
+  fill: var(--hot);
+  r: 6px;
+}
+.weapon image {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.15s;
+}
+.weapon:hover image,
+.weapon:focus image {
+  transform: scale(1.3);
+}
 
 /* Player marker */
-.you path { fill: #ffc23d; stroke: #fff; stroke-width: 2.5; }
-.you text { fill: #ffc23d; font-weight: 700; paint-order: stroke; stroke: var(--card); stroke-width: 4px; }
+.you path {
+  fill: #ffc23d;
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+.you text {
+  fill: #ffc23d;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 4px;
+}
 
 /* Video side panel */
-aside { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); padding: 16px; overflow-y: auto; background: var(--deep); border-left: 1px solid var(--line); box-shadow: -12px 0 32px #0008; animation: from-right 0.25s ease-out; }
-aside button { float: right; }
-aside h3 { margin: 10px 0 24px; }
+aside {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100%);
+  padding: 16px;
+  overflow-y: auto;
+  background: var(--deep);
+  border-left: 1px solid var(--line);
+  box-shadow: -12px 0 32px #0008;
+  animation: from-right 0.25s ease-out;
+}
+aside > button:first-child {
+  float: right;
+}
+aside h3 {
+  margin: 10px 0 24px;
+}
 /* Vertical player using the height of the screen. Shorts fit it exactly;
    normal videos are zoomed in and their sides are cropped. */
-aside { width: min(100%, max(300px, calc((100vh - 150px) * 9 / 16 + 32px))); }
-aside .frame { position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 8px; }
-aside iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-aside .wide iframe { left: 50%; width: calc(100% * 256 / 81); transform: translateX(-50%); }
-aside a { color: var(--hot); }
-@media (prefers-reduced-motion: reduce) { aside { animation: none; } }
+aside {
+  width: min(100%, max(300px, calc((100vh - 150px) * 9 / 16 + 32px)));
+}
+aside .frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 8px;
+}
+aside iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+aside .wide iframe {
+  left: 50%;
+  width: calc(100% * 256 / 81);
+  transform: translateX(-50%);
+}
+aside a {
+  color: var(--hot);
+}
+@media (prefers-reduced-motion: reduce) {
+  aside {
+    animation: none;
+  }
+}
+
+/* Single scrolling page, everything centred */
+body {
+  overflow-x: hidden;
+}
+main {
+  max-width: 1200px;
+}
+#welcome,
+.question,
+#actions {
+  max-width: 660px;
+  margin: 0 auto 96px;
+  text-align: center;
+}
+.question,
+#results {
+  scroll-margin-top: 24px;
+}
+.question {
+  animation: slide-left 0.7s ease-out;
+}
+#results {
+  animation: fade 0.6s ease-out;
+}
+#results > h2,
+#results .panel > h3,
+#results .panel > p {
+  text-align: center;
+}
+.result {
+  max-width: 660px;
+  margin-left: auto;
+  margin-right: auto;
+}
+nav {
+  justify-content: center;
+}
+.next {
+  display: block;
+  margin: 0 auto;
+  min-width: 200px;
+}
+.start {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 18px;
+  font-size: 21px;
+}
+
+/* Graphs use the full width, without being taller than the screen */
+.chart svg {
+  display: block;
+  max-height: 85vh;
+}
+.radar {
+  display: block;
+  max-width: 760px;
+  margin: 0 auto;
+}
+@media (max-width: 700px) {
+  .chart {
+    overflow-x: auto;
+  }
+  .chart svg {
+    min-width: 600px;
+  }
+}
+
+/* Header that stays on screen */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--card);
+  border-bottom: 2px solid var(--deep);
+}
+header span {
+  color: var(--mute);
+  font-weight: 600;
+}
+aside {
+  z-index: 10;
+}
+aside .sound {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* Welcome */
+main {
+  padding-top: 8px;
+}
+.question,
+#results {
+  scroll-margin-top: 72px;
+}
+#welcome h2 {
+  font-size: clamp(30px, 5vw, 46px);
+  margin: 12px 0;
+}
+.intro {
+  font-size: clamp(19px, 2.6vw, 25px);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Button with a white light that always turns around its edge; its colour changes on hover */
+@property --angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+button.find,
+button.find:hover:enabled {
+  --light: #fff;
+  max-width: 300px;
+  padding: 15px 20px;
+  border: 3px solid transparent;
+  border-radius: 40px;
+  font-size: 19px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) padding-box,
+    conic-gradient(from var(--angle), var(--accent) 55%, var(--light), var(--accent)) border-box;
+  animation: turn 2.4s linear infinite;
+}
+button.find:hover:enabled {
+  --light: #ffc23d;
+}
+@keyframes turn {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Weapon carousel */
+.carousel {
+  overflow: hidden;
+  margin-top: 40px;
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll-weapons 76s linear infinite;
+}
+.carousel:hover .track,
+.carousel:focus-within .track {
+  animation-play-state: paused;
+}
+.carousel ul {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0 16px 0 0;
+}
+.carousel button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 240px;
+  padding: 24px 12px;
+  background: var(--card);
+}
+.carousel button:hover:enabled,
+.carousel button:focus-visible {
+  border-color: #fff;
+  background: var(--card);
+}
+.carousel small {
+  color: var(--mute);
+}
+.icon3d {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  margin-bottom: 14px;
+  transform-style: preserve-3d;
+  animation: swing 4s ease-in-out infinite alternate;
+}
+.icon3d img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: translateZ(calc(var(--d) * -2px));
+  filter: brightness(0.45);
+}
+.icon3d img:last-child {
+  filter: none;
+}
+@keyframes swing {
+  from {
+    transform: perspective(500px) rotateX(8deg) rotateY(-25deg);
+  }
+  to {
+    transform: perspective(500px) rotateX(8deg) rotateY(25deg);
+  }
+}
+
+.caption {
+  min-height: 1.5em;
+}
+
+@keyframes scroll-weapons {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-80px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .question,
+  #results,
+  .track,
+  .icon3d,
+  button.find:hover:enabled {
+    animation: none;
+  }
+  .carousel {
+    overflow-x: auto;
+  }
+}
+
+/* Welcome text stays on one line on a computer */
+#welcome {
+  max-width: 1000px;
+}
+#welcome h2 {
+  font-size: clamp(24px, 3.4vw, 36px);
+}
+.intro {
+  font-size: clamp(17px, 2vw, 21px);
+}
+
+/* Question number in the middle of the header */
+header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+}
+
+/* Deeper 3D icons: 12 layers, darker towards the back, above a soft shadow */
+.icon3d img {
+  filter: brightness(calc(0.65 - var(--d) * 0.035));
+}
+.icon3d img:last-child {
+  filter: drop-shadow(0 0 2px #fff6) brightness(1.08);
+}
+.icon3d::after {
+  content: '';
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: -14px;
+  height: 10px;
+  border-radius: 50%;
+  background: #000a;
+  filter: blur(5px);
+}
+
+/* Question number: white and easy to spot */
+header span {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* Room below, so the newest question can scroll up into view */
+main {
+  padding-bottom: 50vh;
+}
+
+/* Slider with one dash per tier (13), and no colour change on hover */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 24px;
+  cursor: pointer;
+  background:
+    repeating-linear-gradient(90deg, var(--mute) 0 2px, transparent 2px calc((100% - 2px) / 12))
+      left 9px center / calc(100% - 18px) 16px no-repeat,
+    linear-gradient(var(--line), var(--line)) center / 100% 4px no-repeat;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: var(--accent);
+}
+input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: var(--accent);
+}
+input[type='range']::-moz-range-track {
+  background: transparent;
+}
+
+/* Slider edge labels: brighter so they stand out */
+.ends span {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-align: left;
+}
+.ends span::before {
+  border-bottom-color: var(--accent);
+  border-left-color: var(--accent);
+}
+.ends span:last-child {
+  text-align: right;
+}
+.ends span:last-child::before {
+  border-left-color: transparent;
+  border-right-color: var(--accent);
+}
+
+/* Best match icon and the full ranking */
+.result .name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.result h3 {
+  align-items: center;
+}
+.match-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.all {
+  max-width: 660px;
+  margin: 0 auto 24px;
+}
+.all summary {
+  list-style: none;
+  text-align: center;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.all summary::-webkit-details-marker {
+  display: none;
+}
+.all .opened,
+.all[open] .closed {
+  display: none;
+}
+.all[open] .opened {
+  display: inline;
+}
+.all ol {
+  list-style: none;
+}
+.all li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+.all li > span {
+  width: 26px;
+  color: var(--mute);
+}
+.all em {
+  margin-left: auto;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--hot);
+}
+
+/* Match colours: red, orange, yellow, green */
+.band0 {
+  --band: #f26d6d;
+}
+.band1 {
+  --band: #ff9f43;
+}
+.band2 {
+  --band: #f5d547;
+}
+.band3 {
+  --band: #4cd98a;
+}
+.result b,
+.all em {
+  color: var(--band);
+}
+.meter div {
+  background: var(--band);
+}
+
+/* Best matches: clickable, with a light turning around the border on hover */
+.panel.result {
+  border: 3px solid var(--line);
+  cursor: pointer;
+}
+.panel.result:hover,
+.panel.result:focus-visible {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--angle), var(--line) 55%, #fff, var(--band), var(--line)) border-box;
+  animation: turn 2.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel.result:hover {
+    animation: none;
+  }
+}
