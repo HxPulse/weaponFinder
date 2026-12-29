@@ -1,4 +1,4 @@
-// name, tempo, basics difficulty, optimisation difficulty, main type, secondary type
+// name, tempo, basics difficulty, optimization difficulty, main type, secondary type
 const WEAPONS = `Speedshot,40,15,18,Marksman,Fighter
 Headbanger,65,68,88,Fighter,Tank
 Zapsicle,70,60,35,Assassin,Fighter
@@ -6,12 +6,12 @@ Venom Bow,15,18,35,Control,Marksman
 Techno Fists,50,15,20,Marksman,Support
 Lavashield,45,62,60,Tank,Control
 Vibeshifter,35,28,55,Support,Control
-Squid Blades,80,50,70,Assassin,Fighter
+Squid Blades,80,50,85,Assassin,Fighter
 Wolf Stick,40,70,37,Fighter,Control
 Singularity,87,90,83,Control,Fighter
-Bloodsucker,92,67,90,Fighter,Assassin
+Bloodsucker,92,67,82,Fighter,Assassin
 Hornbow,55,65,70,Marksman,Fighter
-Fancy Wrench,45,67,80,Marksman,Control
+Fancy Wrench,45,67,65,Marksman,Control
 Pyro,35,65,33,Marksman,Assassin
 Medicine Ball,15,37,23,Support,Tank
 Stormweaver,33,67,35,Fighter,Control`
