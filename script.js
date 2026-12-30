@@ -76,7 +76,7 @@ function affinity(w) {
   return parts.reduce((n, [k, v]) => n + k * v, 0) / parts.reduce((n, [k]) => n + k, 0);
 }
 
-const STEPS = 12; // 13 tiers on every slider
+const STEPS = 10; // 11 tiers on every slider
 const slider = (key, q, lo, hi) =>
   `${q ? `<h3>${q}</h3>` : ''}<input type="range" min="0" max="${STEPS}" value="${Math.round((a[key] * STEPS) / 100)}" aria-label="${q || 'Your experience'}" oninput="slide('${key}', this.value)"><div class="ends"><span>${lo}</span><span>${hi}</span></div>`;
 const boxes = (list, key, labels) =>
