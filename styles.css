@@ -386,7 +386,7 @@ nav {
 }
 .radar {
   display: block;
-  max-width: 760px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 @media (max-width: 700px) {
@@ -630,7 +630,7 @@ input[type='range'] {
   height: 24px;
   cursor: pointer;
   background:
-    repeating-linear-gradient(90deg, var(--mute) 0 2px, transparent 2px calc((100% - 2px) / 12))
+    repeating-linear-gradient(90deg, var(--mute) 0 2px, transparent 2px calc((100% - 2px) / var(--steps)))
       left 9px center / calc(100% - 18px) 16px no-repeat,
     linear-gradient(var(--line), var(--line)) center / 100% 4px no-repeat;
 }

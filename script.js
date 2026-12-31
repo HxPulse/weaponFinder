@@ -76,9 +76,9 @@ function affinity(w) {
   return parts.reduce((n, [k, v]) => n + k * v, 0) / parts.reduce((n, [k]) => n + k, 0);
 }
 
-const STEPS = 10; // 11 tiers on every slider
+const STEPS = 8; // 9 tiers on every slider
 const slider = (key, q, lo, hi) =>
-  `${q ? `<h3>${q}</h3>` : ''}<input type="range" min="0" max="${STEPS}" value="${Math.round((a[key] * STEPS) / 100)}" aria-label="${q || 'Your experience'}" oninput="slide('${key}', this.value)"><div class="ends"><span>${lo}</span><span>${hi}</span></div>`;
+  `${q ? `<h3>${q}</h3>` : ''}<input type="range" style="--steps: ${STEPS}" min="0" max="${STEPS}" value="${Math.round((a[key] * STEPS) / 100)}" aria-label="${q || 'Your experience'}" oninput="slide('${key}', this.value)"><div class="ends"><span>${lo}</span><span>${hi}</span></div>`;
 const boxes = (list, key, labels) =>
   `<div class="grid">${list
     .map((t) => {
@@ -412,7 +412,7 @@ function results() {
   const percent = (w) => affinity(w).toFixed(1);
   const icon = (w) =>
     `<img class="match-icon" src="${iconFile(w.name)}" alt="" width="40" height="40" onerror="this.remove()">`;
-  // colour bands: 0-25, 25-50, 50-75, 75-100
+  // colour band: 0-25, 25-50, 50-75, 75-100
   const band = (w) => `band${Math.min(3, Math.floor(affinity(w) / 25))}`;
   const all = ranked
     .slice(2)
