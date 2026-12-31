@@ -412,7 +412,7 @@ function results() {
   const percent = (w) => affinity(w).toFixed(1);
   const icon = (w) =>
     `<img class="match-icon" src="${iconFile(w.name)}" alt="" width="40" height="40" onerror="this.remove()">`;
-  // colour band: 0-25, 25-50, 50-75, 75-100
+  // colour bands: 0-25, 25-50, 50-75, 75-100
   const band = (w) => `band${Math.min(3, Math.floor(affinity(w) / 25))}`;
   const all = ranked
     .slice(2)
